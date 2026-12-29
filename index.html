@@ -5,7 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alex Real - Photography & Programming</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="favicon-64.png" />
+  <link rel="preload" as="image" href="./video-jpg-frames/ezgif-frame-001.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1894,9 +1895,9 @@
     (() => {
       const FRAME_COUNT = 144;
       const FRAME_PATH = (index) =>
-        `./video-png-frames/ezgif-frame-${String(index + 1).padStart(3, "0")}.png`;
+        `./video-jpg-frames/ezgif-frame-${String(index + 1).padStart(3, "0")}.jpg`;
 
-      const CONCURRENCY = 6;
+      const CONCURRENCY = 4;
       const DAMPING = 10;
       const EPSILON = 0.0001;
       const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2042,11 +2043,18 @@
         const order = buildLoadOrder();
         let cursor = 0;
 
-        function loadNext() {
-          if (cursor >= order.length) return;
-          const index = order[cursor++];
+        function startQueue() {
+          for (let i = 0; i < CONCURRENCY; i++) {
+            loadNext();
+          }
+        }
+
+        function loadSingle(index, highPriority, onDone) {
           const img = new Image();
           img.decoding = "async";
+          if (highPriority && "fetchPriority" in img) {
+            img.fetchPriority = "high";
+          }
           img.src = FRAME_PATH(index);
 
           const markReady = () => {
@@ -2056,7 +2064,7 @@
             if (index === 0 || Math.abs(index - currentIdx) <= 2) {
               render(currentProgress, true);
             }
-            loadNext();
+            onDone();
           };
 
           if (typeof img.decode === "function") {
@@ -2064,17 +2072,25 @@
               if (img.complete && img.naturalWidth > 0) {
                 markReady();
               } else {
-                loadNext();
+                onDone();
               }
             });
           } else {
             img.onload = markReady;
-            img.onerror = loadNext;
+            img.onerror = onDone;
           }
         }
 
-        for (let i = 0; i < CONCURRENCY; i++) {
-          loadNext();
+        function loadNext() {
+          if (cursor >= order.length) return;
+          const index = order[cursor++];
+          loadSingle(index, false, loadNext);
+        }
+
+        // Load hero frame first before filling the queue
+        if (order.length > 0) {
+          const first = order[cursor++];
+          loadSingle(first, true, startQueue);
         }
       }
 
@@ -2210,7 +2226,7 @@
         const img = document.createElement("img");
         img.src = item.src;
         img.alt = item.alt;
-        img.loading = "eager";
+        img.loading = "lazy";
         img.decoding = "async";
 
         btn.appendChild(img);
