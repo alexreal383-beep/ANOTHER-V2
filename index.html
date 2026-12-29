@@ -100,157 +100,21 @@
     }
 
     .brand {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
+      display: inline-block;
       text-decoration: none;
-      color: var(--text);
-      padding: 4px 2px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--text-muted);
       white-space: nowrap;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+      transition: color 0.25s ease;
     }
 
-    /* Camera viewfinder corner brackets framing the A&A monogram */
-    .brand-mark {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      line-height: 1;
-    }
-
-    .brand-mark::before,
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border-color: rgba(227, 211, 193, 0.78);
-      border-style: solid;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
-    }
-
-    .brand-mark::before {
-      top: -1px;
-      left: 0;
-      border-width: 1px 0 0 1px;
-    }
-
-    .brand-mark::after {
-      bottom: -1px;
-      right: 0;
-      border-width: 0 1px 1px 0;
-    }
-
-    .brand-letter {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 21px;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-    }
-
-    .brand-amp-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      margin: 0 1px;
-    }
-
-    .brand-ring {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      color: var(--accent);
-      opacity: 0.85;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-    }
-
-    .brand-amp {
-      position: relative;
-      z-index: 1;
-      font-family: "Playfair Display", Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 13.5px;
-      line-height: 1;
-      color: var(--accent);
-      transform: translate(-0.5px, -0.5px);
-      transition: color 0.3s ease;
-    }
-
-    .brand-divider {
-      width: 1px;
-      height: 20px;
-      background: linear-gradient(to bottom,
-          transparent,
-          rgba(227, 211, 193, 0.65) 28%,
-          rgba(227, 211, 193, 0.65) 72%,
-          transparent);
-      flex-shrink: 0;
-    }
-
-    .brand-sub {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-    }
-
-    .brand-studio {
-      font-family: var(--font-sans);
-      font-weight: 500;
-      font-size: 10px;
-      letter-spacing: 0.4em;
-      color: var(--accent);
-      text-transform: uppercase;
-      line-height: 1;
-      padding-left: 1px;
-    }
-
-    .brand-rule {
-      display: block;
-      width: 22px;
-      height: 1px;
-      background: linear-gradient(to right, var(--accent), transparent);
-      opacity: 0.7;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-    }
-
-    /* Subtle shutter-focus micro-interaction on hover */
-    .brand:hover .brand-ring,
-    .brand:focus-visible .brand-ring {
-      transform: rotate(90deg);
-      opacity: 1;
-    }
-
-    .brand:hover .brand-mark::before,
-    .brand:focus-visible .brand-mark::before {
-      transform: translate(2px, 2px);
-      border-color: #fff;
-    }
-
-    .brand:hover .brand-mark::after,
-    .brand:focus-visible .brand-mark::after {
-      transform: translate(-2px, -2px);
-      border-color: #fff;
-    }
-
-    .brand:hover .brand-amp,
-    .brand:focus-visible .brand-amp {
-      color: #fff;
-    }
-
-    .brand:hover .brand-rule,
-    .brand:focus-visible .brand-rule {
-      width: calc(100% - 4px);
-      opacity: 1;
+    .brand:hover,
+    .brand:focus-visible {
+      color: var(--text);
     }
 
     .nav-links {
@@ -982,36 +846,72 @@
     /* ======================== CREATIVE SOCIAL RAIL ======================== */
     .social-rail {
       position: fixed;
-      right: clamp(14px, 2.2vw, 28px);
+      right: clamp(12px, 2vw, 26px);
       top: 50%;
       transform: translateY(-50%);
       z-index: 45;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      padding: 16px 7px 12px;
+      border-radius: 999px;
+      background: rgba(16, 3, 3, 0.34);
+      border: 1px solid rgba(227, 211, 193, 0.2);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       pointer-events: auto;
+      transition: border-color 0.35s ease, background-color 0.35s ease;
+    }
+
+    .social-rail:hover {
+      border-color: rgba(227, 211, 193, 0.38);
+      background: rgba(16, 3, 3, 0.5);
+    }
+
+    .social-rail-pulse {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(227, 211, 193, 0.65);
+      animation: railPulse 2.8s ease-out infinite;
+    }
+
+    @keyframes railPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(227, 211, 193, 0.6);
+      }
+
+      70% {
+        box-shadow: 0 0 0 7px rgba(227, 211, 193, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(227, 211, 193, 0);
+      }
     }
 
     .social-rail-label {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 500;
       letter-spacing: 0.34em;
       text-transform: uppercase;
-      color: rgba(227, 211, 193, 0.78);
+      color: rgba(227, 211, 193, 0.82);
       text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
       user-select: none;
     }
 
     .social-rail-line {
       width: 1px;
-      height: 36px;
+      height: 28px;
       background: linear-gradient(to bottom,
           transparent,
-          rgba(227, 211, 193, 0.6) 40%,
-          rgba(227, 211, 193, 0.6) 100%);
+          rgba(227, 211, 193, 0.65) 45%,
+          transparent);
     }
 
     .social-orb {
@@ -1024,10 +924,8 @@
       color: var(--text);
       text-decoration: none;
       border-radius: 50%;
-      background: rgba(20, 2, 1, 0.32);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+      background: rgba(20, 2, 1, 0.38);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .social-orb-ring {
@@ -1035,8 +933,8 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      color: rgba(227, 211, 193, 0.75);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+      color: rgba(227, 211, 193, 0.72);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
     }
 
     .social-orb-icon {
@@ -1049,7 +947,7 @@
 
     .social-orb-tag {
       position: absolute;
-      right: calc(100% + 12px);
+      right: calc(100% + 14px);
       top: 50%;
       transform: translate(8px, -50%);
       padding: 6px 12px;
@@ -1059,8 +957,9 @@
       text-transform: uppercase;
       white-space: nowrap;
       color: var(--accent);
-      background: rgba(18, 3, 3, 0.78);
-      border: 1px solid rgba(227, 211, 193, 0.35);
+      background: rgba(16, 3, 3, 0.86);
+      border: 1px solid rgba(227, 211, 193, 0.38);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       opacity: 0;
@@ -1068,16 +967,30 @@
       transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .social-orb-tag::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      background: rgba(16, 3, 3, 0.86);
+      border-top: 1px solid rgba(227, 211, 193, 0.38);
+      border-right: 1px solid rgba(227, 211, 193, 0.38);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
     .social-orb:hover,
     .social-orb:focus-visible {
       color: #fff;
-      background: rgba(227, 211, 193, 0.16);
-      transform: scale(1.06);
+      background: rgba(227, 211, 193, 0.18);
+      box-shadow: 0 0 18px rgba(227, 211, 193, 0.24);
+      transform: translateX(-2px) scale(1.08);
     }
 
     .social-orb:hover .social-orb-ring,
     .social-orb:focus-visible .social-orb-ring {
-      transform: rotate(120deg);
+      transform: rotate(135deg);
       color: #fff;
     }
 
@@ -1287,6 +1200,318 @@
         align-items: center;
       }
     }
+
+    /* ======================== CLIENT FEEDBACK (KIND WORDS) ======================== */
+    .feedback-section {
+      position: relative;
+      width: 100%;
+      padding: 24px clamp(20px, 4vw, 48px) 96px;
+      overflow-x: clip;
+      background: transparent;
+    }
+
+    .feedback-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .feedback-header {
+      text-align: center;
+      margin-bottom: clamp(38px, 5vw, 60px);
+    }
+
+    .feedback-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .feedback-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.06;
+      color: #ffffff;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.82);
+    }
+
+    .feedback-title .accent {
+      color: var(--accent);
+    }
+
+    .feedback-rule {
+      width: 56px;
+      height: 1px;
+      margin: 16px auto 0;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      opacity: 0.72;
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 48px);
+      align-items: start;
+      padding: 12px 8px 20px;
+    }
+
+    .feedback-card {
+      --tilt: 0deg;
+      --offset-y: 0px;
+      --reveal-delay: 0ms;
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 12px 12px 18px;
+      background: rgba(20, 4, 4, 0.76);
+      border: 1px solid rgba(227, 211, 193, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
+      cursor: zoom-in;
+      text-align: left;
+      opacity: 0;
+      transform: translate3d(0, calc(var(--offset-y) + 28px), 0) rotate(var(--tilt));
+      transition:
+        opacity 0.65s ease var(--reveal-delay),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
+        border-color 0.3s ease,
+        box-shadow 0.35s ease;
+      will-change: transform, opacity;
+    }
+
+    .feedback-card:nth-child(1) {
+      --tilt: -2.2deg;
+      --offset-y: 0px;
+      --reveal-delay: 0ms;
+    }
+
+    .feedback-card:nth-child(2) {
+      --tilt: 1.9deg;
+      --offset-y: 16px;
+      --reveal-delay: 110ms;
+    }
+
+    .feedback-card:nth-child(3) {
+      --tilt: 1.5deg;
+      --offset-y: 0px;
+      --reveal-delay: 220ms;
+    }
+
+    .feedback-card:nth-child(4) {
+      --tilt: -1.8deg;
+      --offset-y: 12px;
+      --reveal-delay: 330ms;
+    }
+
+    /* Translucent archival tape accent at top center like a pinned print */
+    .feedback-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 68px;
+      height: 18px;
+      transform: translateX(-50%) rotate(-1.5deg);
+      background: rgba(227, 211, 193, 0.28);
+      border: 1px solid rgba(227, 211, 193, 0.42);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+      pointer-events: none;
+    }
+
+    .feedback-card:nth-child(even)::before {
+      transform: translateX(-50%) rotate(2deg);
+    }
+
+    .feedback-card.is-visible {
+      opacity: 1;
+      transform: translate3d(0, var(--offset-y), 0) rotate(var(--tilt));
+    }
+
+    .feedback-card.is-visible:hover,
+    .feedback-card.is-visible:focus-visible {
+      z-index: 5;
+      border-color: var(--accent);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72);
+      transform: translate3d(0, calc(var(--offset-y) - 10px), 0) rotate(0deg) scale(1.025);
+      transition-delay: 0ms;
+    }
+
+    .feedback-card:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .feedback-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: #000000;
+    }
+
+    .feedback-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding: 0 2px;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .feedback-caption-hint {
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .feedback-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px 20px;
+      background: rgba(8, 2, 2, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .feedback-lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .feedback-lightbox img {
+      max-width: min(92vw, 980px);
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid rgba(227, 211, 193, 0.35);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+    }
+
+    .feedback-lightbox-caption {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .feedback-lb-btn {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(20, 2, 1, 0.56);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .feedback-lb-btn:hover,
+    .feedback-lb-btn:focus-visible {
+      border-color: var(--accent);
+      background: rgba(227, 211, 193, 0.16);
+    }
+
+    .feedback-lb-close {
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .feedback-lb-prev,
+    .feedback-lb-next {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      font-size: 18px;
+    }
+
+    .feedback-lb-prev {
+      left: 16px;
+    }
+
+    .feedback-lb-next {
+      right: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .feedback-section {
+        padding: 16px 18px 72px;
+      }
+
+      .feedback-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        padding: 10px 6px 12px;
+      }
+
+      .feedback-card {
+        --offset-y: 0px;
+        padding: 10px 10px 14px;
+      }
+
+      .feedback-card:nth-child(1) {
+        --tilt: -1.1deg;
+      }
+
+      .feedback-card:nth-child(2) {
+        --tilt: 1deg;
+        --offset-y: 0px;
+      }
+
+      .feedback-card:nth-child(3) {
+        --tilt: 0.9deg;
+      }
+
+      .feedback-card:nth-child(4) {
+        --tilt: -1deg;
+        --offset-y: 0px;
+      }
+
+      .feedback-card.is-visible:hover,
+      .feedback-card.is-visible:focus-visible {
+        transform: translate3d(0, -6px, 0) rotate(0deg) scale(1.01);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .feedback-card {
+        opacity: 1;
+        transform: translate3d(0, var(--offset-y), 0) rotate(var(--tilt));
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+    }
   </style>
 </head>
 
@@ -1300,26 +1525,7 @@
   <div class="page-content">
     <header class="site-header" id="siteHeader">
       <nav class="nav-inner" aria-label="Primary navigation">
-        <a href="#home" class="brand" aria-label="A&amp;A Studio Home">
-          <span class="brand-mark" aria-hidden="true">
-            <span class="brand-letter">A</span>
-            <span class="brand-amp-wrap">
-              <svg class="brand-ring" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1">
-                <path d="M5.5 9.2A9.8 9.8 0 0 1 19.6 5.6" stroke-linecap="round" />
-                <path d="M22.5 18.8A9.8 9.8 0 0 1 8.4 22.4" stroke-linecap="round" />
-                <circle cx="22.8" cy="10.2" r="0.9" fill="currentColor" stroke="none" />
-                <circle cx="5.2" cy="17.8" r="0.9" fill="currentColor" stroke="none" />
-              </svg>
-              <span class="brand-amp">&amp;</span>
-            </span>
-            <span class="brand-letter">A</span>
-          </span>
-          <span class="brand-divider" aria-hidden="true"></span>
-          <span class="brand-sub" aria-hidden="true">
-            <span class="brand-studio">Studio</span>
-            <span class="brand-rule"></span>
-          </span>
-        </a>
+        <a href="#home" class="brand" aria-label="Alex Real Home">Alex Real</a>
 
         <ul class="nav-links">
           <li class="nav-item">
@@ -1440,6 +1646,71 @@
           <div class="gallery-container" id="galleryContainer"></div>
         </div>
       </section>
+
+      <!-- Client Feedback Section (pinned prints over scroll animation) -->
+      <section class="feedback-section" id="feedback" aria-labelledby="feedbackHeading">
+        <div class="feedback-inner">
+          <div class="feedback-header">
+            <p class="feedback-eyebrow">Client Feedback</p>
+            <h2 class="feedback-title" id="feedbackHeading">Kind <span class="accent">Words</span></h2>
+            <div class="feedback-rule" aria-hidden="true"></div>
+          </div>
+
+          <div class="feedback-grid" id="feedbackGrid">
+            <button type="button" class="feedback-card" data-feedback-index="0"
+              aria-label="Open client feedback 1 larger">
+              <img src="f1.png" alt="Client feedback message thanking Alex for the shoot" loading="lazy"
+                decoding="async" />
+              <span class="feedback-caption">
+                <span>Note 01</span>
+                <span class="feedback-caption-hint">Tap to view</span>
+              </span>
+            </button>
+
+            <button type="button" class="feedback-card" data-feedback-index="1"
+              aria-label="Open client feedback 2 larger">
+              <img src="f2.png" alt="Client feedback message saying super satisfied with the output" loading="lazy"
+                decoding="async" />
+              <span class="feedback-caption">
+                <span>Note 02</span>
+                <span class="feedback-caption-hint">Tap to view</span>
+              </span>
+            </button>
+
+            <button type="button" class="feedback-card" data-feedback-index="2"
+              aria-label="Open client feedback 3 larger">
+              <img src="f3.png" alt="Client feedback message thanking Alex after receiving Google Drive link"
+                loading="lazy" decoding="async" />
+              <span class="feedback-caption">
+                <span>Note 03</span>
+                <span class="feedback-caption-hint">Tap to view</span>
+              </span>
+            </button>
+
+            <button type="button" class="feedback-card" data-feedback-index="3"
+              aria-label="Open client feedback 4 larger">
+              <img src="f4.png" alt="Client feedback message thanking Alex after receiving raw photos" loading="lazy"
+                decoding="async" />
+              <span class="feedback-caption">
+                <span>Note 04</span>
+                <span class="feedback-caption-hint">Tap to view</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="feedback-lightbox" id="feedbackLightbox" role="dialog" aria-modal="true"
+          aria-label="Client feedback preview">
+          <button type="button" class="feedback-lb-btn feedback-lb-close" id="feedbackLbClose"
+            aria-label="Close feedback preview">&times;</button>
+          <button type="button" class="feedback-lb-btn feedback-lb-prev" id="feedbackLbPrev"
+            aria-label="Previous feedback">&#8249;</button>
+          <img id="feedbackLbImg" src="" alt="" />
+          <p class="feedback-lightbox-caption" id="feedbackLbCaption"></p>
+          <button type="button" class="feedback-lb-btn feedback-lb-next" id="feedbackLbNext"
+            aria-label="Next feedback">&#8250;</button>
+        </div>
+      </section>
     </main>
 
     <!-- Transparent Editorial Footer with Platform Link -->
@@ -1505,10 +1776,11 @@
 
   <!-- Floating Vertical Social Rail (desktop) -->
   <aside class="social-rail" aria-label="Follow on social media">
+    <span class="social-rail-pulse" aria-hidden="true"></span>
     <span class="social-rail-label" aria-hidden="true">Connect</span>
     <span class="social-rail-line" aria-hidden="true"></span>
     <a href="https://www.facebook.com/profile.php?id=61588925510455" target="_blank" rel="noopener noreferrer"
-      class="social-orb" aria-label="Facebook Page — A&amp;A Studio">
+      class="social-orb" aria-label="Facebook Page — Alex Real">
       <svg class="social-orb-ring" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1"
         aria-hidden="true">
         <path d="M7.5 13A14 14 0 0 1 28 8.5" stroke-linecap="round" />
@@ -1523,7 +1795,7 @@
           d="M13 20v-6.5h2.2l.3-2.5H13V9.6c0-.7.2-1.2 1.2-1.2h1.3V6.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3V11H8.4v2.5h2V20"
           style="fill: currentColor; stroke: none;" />
       </svg>
-      <span class="social-orb-tag" aria-hidden="true">FB Page &middot; A&amp;A Studio</span>
+      <span class="social-orb-tag" aria-hidden="true">FB Page &middot; Alex Real</span>
     </a>
     <a href="https://www.facebook.com/real.dawal.alex" target="_blank" rel="noopener noreferrer" class="social-orb"
       aria-label="Facebook — @real.dawal.alex">
@@ -2124,6 +2396,71 @@
       });
 
       renderGallery("all");
+    })();
+
+    /* =====================================================================
+       3. CLIENT FEEDBACK (KIND WORDS) — SCROLL REVEAL & LIGHTBOX
+       ===================================================================== */
+    (() => {
+      const cards = Array.from(document.querySelectorAll(".feedback-card"));
+      const lb = document.getElementById("feedbackLightbox");
+      const lbImg = document.getElementById("feedbackLbImg");
+      const lbCaption = document.getElementById("feedbackLbCaption");
+      const lbClose = document.getElementById("feedbackLbClose");
+      const lbPrev = document.getElementById("feedbackLbPrev");
+      const lbNext = document.getElementById("feedbackLbNext");
+
+      if (!cards.length || !lb) return;
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -24px 0px" }
+        );
+        cards.forEach((card) => io.observe(card));
+      } else {
+        cards.forEach((card) => card.classList.add("is-visible"));
+      }
+
+      let currentIdx = 0;
+
+      function openFeedback(idx) {
+        currentIdx = (idx + cards.length) % cards.length;
+        const img = cards[currentIdx].querySelector("img");
+        lbImg.src = img.getAttribute("src");
+        lbImg.alt = img.alt;
+        lbCaption.textContent = `Kind Words — ${currentIdx + 1} / ${cards.length}`;
+        lb.classList.add("open");
+      }
+
+      function closeFeedback() {
+        lb.classList.remove("open");
+      }
+
+      cards.forEach((card, i) => {
+        card.addEventListener("click", () => openFeedback(i));
+      });
+
+      lbClose.addEventListener("click", closeFeedback);
+      lbPrev.addEventListener("click", () => openFeedback(currentIdx - 1));
+      lbNext.addEventListener("click", () => openFeedback(currentIdx + 1));
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) closeFeedback();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeFeedback();
+        if (e.key === "ArrowLeft") openFeedback(currentIdx - 1);
+        if (e.key === "ArrowRight") openFeedback(currentIdx + 1);
+      });
     })();
   </script>
 </body>
