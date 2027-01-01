@@ -48,9 +48,10 @@
     .scroll-bg {
       position: fixed;
       inset: 0;
+      bottom: auto;
       width: 100%;
       height: 100vh;
-      height: 100dvh;
+      height: 100lvh;
       z-index: 0;
       pointer-events: none;
       background-color: var(--bg-fallback);
@@ -2984,7 +2985,8 @@
       }
 
       function updateTarget() {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const refH = viewH || canvas.clientHeight || window.innerHeight;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - refH);
         targetProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
       }
 
@@ -3019,9 +3021,13 @@
       }
 
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        viewW = window.innerWidth;
-        viewH = window.innerHeight;
+        const nextW = canvas.clientWidth;
+        const nextH = canvas.clientHeight;
+        if (!nextW || !nextH || (nextW === viewW && nextH === viewH)) return;
+        const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+        const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+        viewW = nextW;
+        viewH = nextH;
         canvas.width = Math.round(viewW * dpr);
         canvas.height = Math.round(viewH * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
