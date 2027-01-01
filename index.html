@@ -47,7 +47,9 @@
     /* Fixed live scroll-animation background */
     .scroll-bg {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       bottom: auto;
       width: 100%;
       height: 100vh;
@@ -55,6 +57,9 @@
       z-index: 0;
       pointer-events: none;
       background-color: var(--bg-fallback);
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .scroll-bg canvas {
@@ -62,6 +67,8 @@
       width: 100%;
       height: 100%;
       will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     /* Transparent foreground content directly on top of the scroll animation */
