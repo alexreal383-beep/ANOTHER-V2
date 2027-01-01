@@ -146,66 +146,16 @@
     }
 
     .nav-link:hover,
-    .nav-item:focus-within .nav-link {
+    .nav-link:focus-visible {
       opacity: 1;
       color: var(--accent);
     }
 
-    .chevron {
-      width: 9px;
-      height: 9px;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      fill: none;
-      opacity: 0.8;
-      transition: transform 0.2s ease;
-    }
-
-    .nav-item:hover .chevron,
-    .nav-item:focus-within .chevron {
-      transform: translateY(1px);
-    }
-
-    .dropdown {
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translate(-50%, 6px);
-      min-width: 170px;
-      padding: 8px 0;
-      list-style: none;
-      background: rgba(16, 4, 4, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-    }
-
-    .nav-item:hover .dropdown,
-    .nav-item:focus-within .dropdown {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translate(-50%, 0);
-    }
-
-    .dropdown a {
-      display: block;
-      padding: 8px 18px;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .dropdown a:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-outline {
@@ -768,14 +718,50 @@
     }
 
     @media (max-width: 860px) {
+      .site-header {
+        padding: 18px 16px;
+      }
 
-      .nav-links,
-      .btn-nav {
+      .site-header.scrolled {
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .nav-inner {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+
+      .nav-links {
         display: none;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .btn-nav {
+        min-width: 0;
+        padding: 7px 11px;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .btn-nav svg {
+        width: 11px;
+        height: 11px;
       }
 
       .mobile-toggle {
         display: inline-flex;
+        width: 34px;
+        height: 32px;
+        flex-shrink: 0;
       }
 
       .site-header.menu-open .nav-links {
@@ -793,8 +779,11 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       }
 
-      .site-header.menu-open .dropdown {
-        display: none;
+      #portfolio,
+      #rates,
+      #about,
+      #feedback {
+        scroll-margin-top: 72px;
       }
     }
 
@@ -844,74 +833,40 @@
       }
     }
 
-    /* ======================== CREATIVE SOCIAL RAIL ======================== */
+    /* ======================== MINIMAL SOCIAL RAIL ======================== */
     .social-rail {
       position: fixed;
-      right: clamp(12px, 2vw, 26px);
+      right: clamp(16px, 2.2vw, 28px);
       top: 50%;
       transform: translateY(-50%);
       z-index: 45;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 16px 7px 12px;
-      border-radius: 999px;
-      background: rgba(16, 3, 3, 0.34);
-      border: 1px solid rgba(227, 211, 193, 0.2);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      gap: 10px;
       pointer-events: auto;
-      transition: border-color 0.35s ease, background-color 0.35s ease;
-    }
-
-    .social-rail:hover {
-      border-color: rgba(227, 211, 193, 0.38);
-      background: rgba(16, 3, 3, 0.5);
-    }
-
-    .social-rail-pulse {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 0 rgba(227, 211, 193, 0.65);
-      animation: railPulse 2.8s ease-out infinite;
-    }
-
-    @keyframes railPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(227, 211, 193, 0.6);
-      }
-
-      70% {
-        box-shadow: 0 0 0 7px rgba(227, 211, 193, 0);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(227, 211, 193, 0);
-      }
     }
 
     .social-rail-label {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
+      font-family: var(--font-sans);
       font-size: 8.5px;
       font-weight: 500;
       letter-spacing: 0.34em;
       text-transform: uppercase;
-      color: rgba(227, 211, 193, 0.82);
+      color: rgba(227, 211, 193, 0.78);
       text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
       user-select: none;
+      margin-bottom: 4px;
     }
 
     .social-rail-line {
       width: 1px;
-      height: 28px;
+      height: 30px;
       background: linear-gradient(to bottom,
           transparent,
-          rgba(227, 211, 193, 0.65) 45%,
+          rgba(227, 211, 193, 0.62) 50%,
           transparent);
     }
 
@@ -920,85 +875,89 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
-      color: var(--text);
-      text-decoration: none;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: rgba(20, 2, 1, 0.38);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .social-orb-ring {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      color: rgba(227, 211, 193, 0.72);
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+      background: rgba(14, 3, 3, 0.72);
+      border: 1px solid rgba(227, 211, 193, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
 
     .social-orb-icon {
-      position: relative;
-      z-index: 1;
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .social-orb-tag {
       position: absolute;
-      right: calc(100% + 14px);
+      right: calc(100% + 12px);
       top: 50%;
-      transform: translate(8px, -50%);
-      padding: 6px 12px;
+      transform: translate(12px, -50%);
+      padding: 5px 10px;
+      font-family: var(--font-sans);
       font-size: 9.5px;
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       white-space: nowrap;
       color: var(--accent);
-      background: rgba(16, 3, 3, 0.86);
-      border: 1px solid rgba(227, 211, 193, 0.38);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(14, 3, 3, 0.86);
+      border: 1px solid rgba(227, 211, 193, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease, border-color 0.25s ease;
     }
 
     .social-orb-tag::after {
       content: "";
       position: absolute;
-      right: -4px;
-      top: 50%;
-      width: 6px;
-      height: 6px;
-      background: rgba(16, 3, 3, 0.86);
-      border-top: 1px solid rgba(227, 211, 193, 0.38);
-      border-right: 1px solid rgba(227, 211, 193, 0.38);
-      transform: translateY(-50%) rotate(45deg);
+      top: 0;
+      bottom: 0;
+      right: -14px;
+      width: 14px;
     }
 
     .social-orb:hover,
     .social-orb:focus-visible {
-      color: #fff;
-      background: rgba(227, 211, 193, 0.18);
-      box-shadow: 0 0 18px rgba(227, 211, 193, 0.24);
-      transform: translateX(-2px) scale(1.08);
-    }
-
-    .social-orb:hover .social-orb-ring,
-    .social-orb:focus-visible .social-orb-ring {
-      transform: rotate(135deg);
-      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #140201;
+      transform: translateX(-4px);
+      outline: none;
     }
 
     .social-orb:hover .social-orb-tag,
     .social-orb:focus-visible .social-orb-tag {
+      border-color: var(--accent);
       opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translate(0, -50%);
+    }
+
+    .social-orb:focus-visible {
+      box-shadow: 0 0 0 2px #140201, 0 0 0 4px var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .social-orb,
+      .social-orb-tag {
+        transition: none;
+      }
     }
 
     /* ======================== TRANSPARENT FOOTER PLATFORM BAR ======================== */
@@ -1202,28 +1161,340 @@
       }
     }
 
-    /* ======================== CLIENT FEEDBACK (KIND WORDS) ======================== */
-    .feedback-section {
-      position: relative;
+    /* Fixed header clearance when scrolling to anchor sections */
+    #portfolio,
+    #rates,
+    #about,
+    #feedback {
+      scroll-margin-top: 88px;
+    }
+
+    /* ======================== RATES / BUILD YOUR SHOOT ======================== */
+    .rates-section {
       width: 100%;
-      padding: 24px clamp(20px, 4vw, 48px) 96px;
-      overflow-x: clip;
+      padding: clamp(72px, 9vw, 118px) clamp(20px, 4vw, 56px);
+      background: rgba(14, 3, 3, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(227, 211, 193, 0.16);
+      border-bottom: 1px solid rgba(227, 211, 193, 0.16);
+    }
+
+    .rates-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .rates-header {
+      margin-bottom: clamp(36px, 5vw, 54px);
+    }
+
+    .rates-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .rates-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.8vw, 46px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.06;
+      color: #ffffff;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.82);
+    }
+
+    .rates-title .accent {
+      color: var(--accent);
+    }
+
+    .rates-rule {
+      width: 64px;
+      height: 1px;
+      margin: 18px auto 0;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      opacity: 0.72;
+    }
+
+    .rates-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: clamp(34px, 4.5vw, 48px);
+    }
+
+    .rates-tier-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+
+    .rates-tier-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(245, 242, 238, 0.74);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      cursor: pointer;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .rates-tier-btn:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .rates-tier-btn.active {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+      background: rgba(20, 2, 1, 0.28);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .rates-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .rates-label {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(227, 211, 193, 0.8);
+    }
+
+    .rates-amount-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(227, 211, 193, 0.38);
+      background: rgba(12, 3, 3, 0.45);
+      padding: 0 14px;
+      transition: border-color 0.25s ease;
+    }
+
+    .rates-amount-wrap:focus-within {
+      border-color: var(--accent);
+    }
+
+    .rates-currency {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 6px;
+      line-height: 1;
+    }
+
+    .rates-number-input {
+      width: 96px;
+      padding: 8px 0;
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .rates-number-input::-webkit-outer-spin-button,
+    .rates-number-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .rates-summary {
+      padding: clamp(28px, 4vw, 44px) 0;
+      border-top: 1px solid rgba(227, 211, 193, 0.2);
+      border-bottom: 1px solid rgba(227, 211, 193, 0.2);
+      transition: opacity 0.28s ease;
+    }
+
+    .rates-summary.is-fading {
+      opacity: 0;
+    }
+
+    .rates-selected-price {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 64px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.02;
+      color: #ffffff;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.72);
+    }
+
+    .rates-selected-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(19px, 2.2vw, 24px);
+      color: var(--accent);
+      margin-top: 8px;
+    }
+
+    .rates-status {
+      min-height: 20px;
+      margin-top: 12px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: rgba(245, 242, 238, 0.78);
+    }
+
+    .rates-status.is-warning {
+      color: #f3b5a4;
+    }
+
+    .rates-results {
+      max-width: 780px;
+      margin: clamp(28px, 3.6vw, 40px) auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    .rates-stat {
+      padding: 12px 20px;
+      text-align: center;
+    }
+
+    .rates-stat+.rates-stat {
+      border-left: 1px solid rgba(227, 211, 193, 0.24);
+    }
+
+    .rates-stat-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 238, 0.66);
+      margin-bottom: 8px;
+    }
+
+    .rates-stat-value {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .rates-stat-value.accent {
+      color: var(--accent);
+    }
+
+    .rates-footer {
+      margin-top: clamp(28px, 3.5vw, 38px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .rates-note {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.6;
+      color: rgba(245, 242, 238, 0.66);
+      max-width: 480px;
+    }
+
+    #bookThisBtn:disabled {
+      opacity: 0.36;
+      border-color: rgba(255, 255, 255, 0.22);
+      color: rgba(245, 242, 238, 0.55);
+      cursor: not-allowed;
+      pointer-events: none;
+      transform: none;
+    }
+
+    @media (max-width: 640px) {
+      .rates-tier-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        max-width: 340px;
+        gap: 10px;
+      }
+
+      .rates-tier-btn {
+        width: 100%;
+        padding: 9px 12px;
+      }
+
+      .rates-results {
+        grid-template-columns: 1fr;
+      }
+
+      .rates-stat+.rates-stat {
+        border-left: 0;
+        border-top: 1px solid rgba(227, 211, 193, 0.24);
+      }
+
+      .rates-stat {
+        padding: 18px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .rates-summary,
+      .rates-tier-btn {
+        transition: none;
+      }
+    }
+
+    /* ======================== BOOKING TERMS ======================== */
+    .terms-section {
+      width: 100%;
+      padding: clamp(56px, 7vw, 88px) clamp(20px, 4vw, 56px);
       background: transparent;
     }
 
-    .feedback-inner {
-      max-width: 1120px;
+    .terms-inner {
+      max-width: 820px;
       margin: 0 auto;
     }
 
-    .feedback-header {
+    .terms-header {
       text-align: center;
-      margin-bottom: clamp(38px, 5vw, 60px);
+      margin-bottom: clamp(28px, 4vw, 42px);
     }
 
-    .feedback-eyebrow {
+    .terms-eyebrow {
       font-family: var(--font-sans);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.26em;
       text-transform: uppercase;
@@ -1232,9 +1503,520 @@
       text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
     }
 
-    .feedback-title {
+    .terms-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.06;
+      color: #ffffff;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.82);
+    }
+
+    .terms-title .accent {
+      color: var(--accent);
+    }
+
+    .terms-rule {
+      width: 56px;
+      height: 1px;
+      margin: 16px auto 0;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      opacity: 0.72;
+    }
+
+    .terms-list {
+      border-top: 1px solid rgba(227, 211, 193, 0.22);
+    }
+
+    .terms-item {
+      border-bottom: 1px solid rgba(227, 211, 193, 0.22);
+      background: rgba(14, 3, 3, 0.36);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: background-color 0.25s ease;
+    }
+
+    .terms-item[open] {
+      background: rgba(14, 3, 3, 0.56);
+    }
+
+    .terms-trigger {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 16px;
+      cursor: pointer;
+      user-select: none;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: clamp(13px, 1.3vw, 14.5px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      transition: color 0.2s ease;
+    }
+
+    .terms-trigger::-webkit-details-marker {
+      display: none;
+    }
+
+    .terms-trigger:hover,
+    .terms-trigger:focus-visible {
+      color: var(--accent);
+    }
+
+    .terms-trigger:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .terms-trigger-left {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .terms-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      min-width: 20px;
+    }
+
+    .terms-icon {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .terms-icon::before,
+    .terms-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: var(--accent);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .terms-icon::before {
+      width: 12px;
+      height: 1px;
+      transform: translate(-50%, -50%);
+    }
+
+    .terms-icon::after {
+      width: 1px;
+      height: 12px;
+      transform: translate(-50%, -50%);
+    }
+
+    .terms-item[open] .terms-icon::after {
+      transform: translate(-50%, -50%) scaleY(0);
+      opacity: 0;
+    }
+
+    .terms-body {
+      padding: 0 16px 20px 48px;
+      font-family: var(--font-sans);
+      font-size: clamp(13px, 1.2vw, 14px);
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(245, 242, 238, 0.88);
+    }
+
+    @media (max-width: 600px) {
+      .terms-trigger {
+        padding: 16px 12px;
+        font-size: 13.5px;
+      }
+
+      .terms-body {
+        padding: 0 12px 18px 44px;
+        font-size: 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .terms-item,
+      .terms-trigger,
+      .terms-icon::before,
+      .terms-icon::after {
+        transition: none;
+      }
+    }
+
+    /* ======================== ABOUT SECTION (EDITORIAL) ======================== */
+    .about-section {
+      width: 100%;
+      padding: clamp(56px, 8vw, 96px) clamp(20px, 4vw, 48px) clamp(64px, 8vw, 108px);
+      background: transparent;
+    }
+
+    .about-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-title {
       font-family: var(--font-display);
       font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.06;
+      color: #ffffff;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.82);
+    }
+
+    .about-title .accent {
+      color: var(--accent);
+    }
+
+    .about-rule {
+      width: 56px;
+      height: 1px;
+      margin: 16px auto 22px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      opacity: 0.72;
+    }
+
+    .about-text {
+      max-width: 660px;
+      margin: 0 auto;
+      font-family: var(--font-sans);
+      font-size: clamp(13px, 1.25vw, 14.5px);
+      font-weight: 400;
+      line-height: 1.85;
+      color: rgba(245, 242, 238, 0.9);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Editorial Achievements Bento inside About section */
+    .achievements-block {
+      margin-top: clamp(44px, 6vw, 68px);
+    }
+
+    .achievements-heading {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 26px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.82);
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      height: clamp(440px, 46vw, 580px);
+      align-items: stretch;
+    }
+
+    .achievement-card {
+      --reveal-delay: 0ms;
+      position: relative;
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      overflow: hidden;
+      background: rgba(16, 3, 3, 0.45);
+      text-align: left;
+      cursor: zoom-in;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.65s ease var(--reveal-delay),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
+        box-shadow 0.35s ease;
+    }
+
+    .achievement-card:nth-child(2) {
+      --reveal-delay: 110ms;
+    }
+
+    .achievement-card:nth-child(3) {
+      --reveal-delay: 220ms;
+    }
+
+    .achievement-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .achievement-card--feature {
+      grid-row: 1 / span 2;
+    }
+
+    .achievement-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    /* Careful focal points keeping faces, certificates, and trophies visible */
+    .achievement-img--group {
+      object-position: center 50%;
+    }
+
+    .achievement-img--award {
+      object-position: center 62%;
+    }
+
+    .achievement-img--festival {
+      object-position: center 30%;
+    }
+
+    .achievement-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top,
+          rgba(10, 2, 2, 0.9) 0%,
+          rgba(10, 2, 2, 0.48) 38%,
+          rgba(10, 2, 2, 0.08) 68%,
+          transparent 100%);
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .achievement-card:hover img,
+    .achievement-card:focus-visible img {
+      transform: scale(1.045);
+      filter: brightness(1.04);
+    }
+
+    .achievement-card:hover,
+    .achievement-card:focus-visible {
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+    }
+
+    .achievement-card:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .achievement-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: clamp(16px, 2.2vw, 26px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .achievement-badge {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .achievement-event {
+      font-family: var(--font-display);
+      font-size: clamp(15px, 1.6vw, 20px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+    }
+
+    .achievement-card--feature .achievement-event {
+      font-size: clamp(18px, 2vw, 25px);
+    }
+
+    .achievements-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 125;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px 20px;
+      background: rgba(8, 2, 2, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .achievements-lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .achievements-lightbox img {
+      max-width: min(92vw, 980px);
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid rgba(227, 211, 193, 0.35);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+    }
+
+    .achievements-lightbox-caption {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: var(--accent);
+      max-width: min(92vw, 680px);
+    }
+
+    .achievements-lb-btn {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(20, 2, 1, 0.56);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .achievements-lb-btn:hover,
+    .achievements-lb-btn:focus-visible {
+      border-color: var(--accent);
+      background: rgba(227, 211, 193, 0.16);
+    }
+
+    .achievements-lb-close {
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .achievements-lb-prev,
+    .achievements-lb-next {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      font-size: 18px;
+    }
+
+    .achievements-lb-prev {
+      left: 16px;
+    }
+
+    .achievements-lb-next {
+      right: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .achievements-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+        gap: 14px;
+      }
+
+      .achievement-card--feature {
+        grid-row: auto;
+      }
+
+      .achievement-card {
+        aspect-ratio: 4 / 3;
+      }
+
+      .achievement-card--award {
+        aspect-ratio: 4 / 4.2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .achievement-card {
+        opacity: 1;
+        transform: none;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .achievement-card img {
+        transition: none;
+      }
+
+      .achievement-card:hover img,
+      .achievement-card:focus-visible img {
+        transform: none;
+      }
+    }
+
+    /* ======================== CLIENT FEEDBACK (LUXURY EDITORIAL) ======================== */
+    .feedback-section {
+      position: relative;
+      width: 100%;
+      padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 56px);
+      overflow-x: clip;
+      background: rgba(14, 3, 3, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(227, 211, 193, 0.16);
+      border-bottom: 1px solid rgba(227, 211, 193, 0.16);
+    }
+
+    .feedback-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .feedback-header {
+      text-align: center;
+      margin-bottom: clamp(48px, 6vw, 76px);
+    }
+
+    .feedback-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .feedback-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.8vw, 46px);
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -1248,111 +2030,108 @@
     }
 
     .feedback-rule {
-      width: 56px;
+      width: 64px;
       height: 1px;
-      margin: 16px auto 0;
+      margin: 18px auto 0;
       background: linear-gradient(to right, transparent, var(--accent), transparent);
       opacity: 0.72;
     }
 
-    .feedback-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 48px);
-      align-items: start;
-      padding: 12px 8px 20px;
-    }
-
-    .feedback-card {
-      --tilt: 0deg;
-      --offset-y: 0px;
-      --reveal-delay: 0ms;
+    .kw-stage {
       position: relative;
-      display: block;
-      width: 100%;
-      padding: 12px 12px 18px;
-      background: rgba(20, 4, 4, 0.76);
-      border: 1px solid rgba(227, 211, 193, 0.34);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
-      cursor: zoom-in;
-      text-align: left;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(36px, 5.5vw, 84px);
+      align-items: center;
+      padding: clamp(32px, 4vw, 52px) 0;
+      border-top: 1px solid rgba(227, 211, 193, 0.2);
+      border-bottom: 1px solid rgba(227, 211, 193, 0.2);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kw-stage.is-changing {
       opacity: 0;
-      transform: translate3d(0, calc(var(--offset-y) + 28px), 0) rotate(var(--tilt));
-      transition:
-        opacity 0.65s ease var(--reveal-delay),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
-        border-color 0.3s ease,
-        box-shadow 0.35s ease;
-      will-change: transform, opacity;
+      transform: translateX(var(--slide-x, 18px));
     }
 
-    .feedback-card:nth-child(1) {
-      --tilt: -2.2deg;
-      --offset-y: 0px;
-      --reveal-delay: 0ms;
+    .kw-quote-col {
+      position: relative;
+      padding: clamp(20px, 3vw, 40px) 0 clamp(16px, 2vw, 24px);
     }
 
-    .feedback-card:nth-child(2) {
-      --tilt: 1.9deg;
-      --offset-y: 16px;
-      --reveal-delay: 110ms;
-    }
-
-    .feedback-card:nth-child(3) {
-      --tilt: 1.5deg;
-      --offset-y: 0px;
-      --reveal-delay: 220ms;
-    }
-
-    .feedback-card:nth-child(4) {
-      --tilt: -1.8deg;
-      --offset-y: 12px;
-      --reveal-delay: 330ms;
-    }
-
-    /* Translucent archival tape accent at top center like a pinned print */
-    .feedback-card::before {
-      content: "";
+    .kw-quote-mark {
       position: absolute;
-      top: -11px;
-      left: 50%;
-      width: 68px;
-      height: 18px;
-      transform: translateX(-50%) rotate(-1.5deg);
-      background: rgba(227, 211, 193, 0.28);
-      border: 1px solid rgba(227, 211, 193, 0.42);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+      top: -28px;
+      left: -10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(110px, 14vw, 180px);
+      line-height: 0.75;
+      color: var(--accent);
+      opacity: 0.16;
       pointer-events: none;
+      user-select: none;
     }
 
-    .feedback-card:nth-child(even)::before {
-      transform: translateX(-50%) rotate(2deg);
+    .kw-quote {
+      position: relative;
+      z-index: 1;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(24px, 2.9vw, 38px);
+      line-height: 1.38;
+      letter-spacing: 0.005em;
+      color: #ffffff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
     }
 
-    .feedback-card.is-visible {
-      opacity: 1;
-      transform: translate3d(0, var(--offset-y), 0) rotate(var(--tilt));
+    .kw-quote-rule {
+      width: 52px;
+      height: 1px;
+      margin-top: clamp(24px, 3vw, 34px);
+      background: var(--accent);
+      opacity: 0.58;
     }
 
-    .feedback-card.is-visible:hover,
-    .feedback-card.is-visible:focus-visible {
-      z-index: 5;
+    .kw-quote-note {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .kw-shot-btn {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px;
+      background: rgba(10, 2, 2, 0.72);
+      border: 1px solid rgba(227, 211, 193, 0.28);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.58);
+      cursor: zoom-in;
+      transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .kw-shot-btn:hover,
+    .kw-shot-btn:focus-visible {
       border-color: var(--accent);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72);
-      transform: translate3d(0, calc(var(--offset-y) - 10px), 0) rotate(0deg) scale(1.025);
-      transition-delay: 0ms;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72);
+      transform: translateY(-2px);
     }
 
-    .feedback-card:focus-visible {
+    .kw-shot-btn:focus-visible {
       outline: 1px solid var(--accent);
       outline-offset: 4px;
     }
 
-    .feedback-card img {
+    .kw-shot-btn img {
       display: block;
       width: 100%;
       height: auto;
@@ -1360,23 +2139,105 @@
       background: #000000;
     }
 
-    .feedback-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .kw-shot-hint {
       margin-top: 10px;
-      padding: 0 2px;
       font-family: var(--font-sans);
       font-size: 9.5px;
       font-weight: 500;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: rgba(245, 242, 238, 0.65);
     }
 
-    .feedback-caption-hint {
-      color: var(--text-muted);
-      opacity: 0.75;
+    .kw-controls {
+      margin-top: clamp(32px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .kw-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kw-thumb {
+      appearance: none;
+      width: 72px;
+      height: 50px;
+      padding: 3px;
+      background: rgba(16, 4, 4, 0.6);
+      border: 1px solid rgba(227, 211, 193, 0.22);
+      opacity: 0.48;
+      cursor: pointer;
+      transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+    }
+
+    .kw-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+    }
+
+    .kw-thumb:hover,
+    .kw-thumb:focus-visible {
+      opacity: 0.85;
+      border-color: rgba(227, 211, 193, 0.6);
+    }
+
+    .kw-thumb.is-active {
+      opacity: 1;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .kw-nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .kw-counter {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      min-width: 64px;
+      text-align: center;
+    }
+
+    .kw-counter span {
+      color: rgba(245, 242, 238, 0.48);
+    }
+
+    .kw-arrow {
+      appearance: none;
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 2, 1, 0.36);
+      border: 1px solid rgba(227, 211, 193, 0.34);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .kw-arrow:hover,
+    .kw-arrow:focus-visible {
+      border-color: var(--accent);
+      background: rgba(227, 211, 193, 0.14);
+      color: #ffffff;
     }
 
     .feedback-lightbox {
@@ -1466,51 +2327,52 @@
       right: 16px;
     }
 
-    @media (max-width: 680px) {
-      .feedback-section {
-        padding: 16px 18px 72px;
-      }
-
-      .feedback-grid {
+    @media (max-width: 860px) {
+      .kw-stage {
         grid-template-columns: 1fr;
-        gap: 34px;
-        padding: 10px 6px 12px;
+        gap: 32px;
+        padding: 32px 0;
       }
 
-      .feedback-card {
-        --offset-y: 0px;
-        padding: 10px 10px 14px;
+      .kw-quote-col {
+        text-align: center;
+        padding-top: 24px;
       }
 
-      .feedback-card:nth-child(1) {
-        --tilt: -1.1deg;
+      .kw-quote-mark {
+        left: 50%;
+        transform: translateX(-50%);
+        top: -22px;
       }
 
-      .feedback-card:nth-child(2) {
-        --tilt: 1deg;
-        --offset-y: 0px;
+      .kw-quote-rule {
+        margin-left: auto;
+        margin-right: auto;
       }
 
-      .feedback-card:nth-child(3) {
-        --tilt: 0.9deg;
+      .kw-controls {
+        justify-content: center;
       }
+    }
 
-      .feedback-card:nth-child(4) {
-        --tilt: -1deg;
-        --offset-y: 0px;
-      }
-
-      .feedback-card.is-visible:hover,
-      .feedback-card.is-visible:focus-visible {
-        transform: translate3d(0, -6px, 0) rotate(0deg) scale(1.01);
+    @media (max-width: 480px) {
+      .kw-thumb {
+        width: 58px;
+        height: 42px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .feedback-card {
-        opacity: 1;
-        transform: translate3d(0, var(--offset-y), 0) rotate(var(--tilt));
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      .kw-stage,
+      .kw-shot-btn,
+      .kw-thumb,
+      .kw-arrow {
+        transition: none;
+      }
+
+      .kw-stage.is-changing {
+        transform: none;
       }
     }
   </style>
@@ -1529,83 +2391,28 @@
         <a href="#home" class="brand" aria-label="Alex Real Home">Alex Real</a>
 
         <ul class="nav-links">
-          <li class="nav-item">
-            <a href="#home" class="nav-link">
-              Home
-              <svg class="chevron" viewBox="0 0 10 6">
-                <path d="M1 1l4 4 4-4" />
-              </svg>
-            </a>
-            <ul class="dropdown">
-              <li><a href="#home">Top</a></li>
-              <li><a href="#portfolio">Selected Work</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a href="#portfolio" class="nav-link">
-              Portfolio
-              <svg class="chevron" viewBox="0 0 10 6">
-                <path d="M1 1l4 4 4-4" />
-              </svg>
-            </a>
-            <ul class="dropdown">
-              <li><a href="#portfolio" data-filter-link="all">All</a></li>
-              <li><a href="#portfolio" data-filter-link="pre-debut">Pre-Debut</a></li>
-              <li><a href="#portfolio" data-filter-link="wedding">Wedding</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a href="#portfolio" class="nav-link">
-              Services
-              <svg class="chevron" viewBox="0 0 10 6">
-                <path d="M1 1l4 4 4-4" />
-              </svg>
-            </a>
-            <ul class="dropdown">
-              <li><a href="#portfolio" data-filter-link="pre-debut">Pre-Debut Shoots</a></li>
-              <li><a href="#portfolio" data-filter-link="wedding">Wedding Coverage</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a href="#portfolio" class="nav-link">
-              Workshops
-              <svg class="chevron" viewBox="0 0 10 6">
-                <path d="M1 1l4 4 4-4" />
-              </svg>
-            </a>
-            <ul class="dropdown">
-              <li><a href="#contact" data-open-modal>Studio Lighting</a></li>
-              <li><a href="#contact" data-open-modal>Storytelling</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a href="#portfolio" class="nav-link">
-              Pages
-              <svg class="chevron" viewBox="0 0 10 6">
-                <path d="M1 1l4 4 4-4" />
-              </svg>
-            </a>
-            <ul class="dropdown">
-              <li><a href="#home">About</a></li>
-              <li><a href="#portfolio">Gallery</a></li>
-              <li><a href="#contact" data-open-modal>Contact</a></li>
-            </ul>
-          </li>
+          <li class="nav-item"><a href="#portfolio" class="nav-link">Portfolio</a></li>
+          <li class="nav-item"><a href="#rates" class="nav-link">Rates</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#feedback" class="nav-link">Feedback</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link" data-open-modal>Contact</a></li>
         </ul>
 
-        <button type="button" class="btn-outline btn-nav" data-open-modal>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M22 2L11 13" />
-            <path d="M22 2l-7 20-4-9-9-4 20-7z" />
-          </svg>
-          <span>Book Now</span>
-        </button>
+        <div class="nav-actions">
+          <button type="button" class="btn-outline btn-nav" data-open-modal>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 2L11 13" />
+              <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg>
+            <span>Book Now</span>
+          </button>
 
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
-          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M1 1h16M1 7h16M1 13h16" />
-          </svg>
-        </button>
+          <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M1 1h16M1 7h16M1 13h16" />
+            </svg>
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -1618,9 +2425,9 @@
             <span class="line">I&apos;M <span class="accent">ALEX REAL</span></span>
           </h1>
           <p class="hero-bio">
-            Hi, I&apos;m Alex, a Davao based photographer with photojournalism experience from the
-            University of Mindanao. For almost 4 years, I&apos;ve been telling real stories through
-            pre debut and wedding shoots.
+            Hi, I&apos;m Alex, a davao based photographer who has photojournalism experience at the
+            University of Mindanao. For almost 4 years, now I&apos;ve been telling real stories through
+            pre debut.
           </p>
           <button type="button" class="btn-outline hero-cta" data-open-modal>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1648,8 +2455,220 @@
         </div>
       </section>
 
-      <!-- Client Feedback Section (pinned prints over scroll animation) -->
-      <section class="feedback-section" id="feedback" aria-labelledby="feedbackHeading">
+      <!-- Rates / Build Your Shoot Section -->
+      <section class="rates-section" id="rates" aria-labelledby="ratesHeading">
+        <div class="rates-inner">
+          <div class="rates-header">
+            <p class="rates-eyebrow">Pre-Debut Experience</p>
+            <h2 class="rates-title" id="ratesHeading">Build Your <span class="accent">Shoot</span></h2>
+            <div class="rates-rule" aria-hidden="true"></div>
+          </div>
+
+          <div class="rates-controls">
+            <div class="rates-tier-group" role="group" aria-label="Select pre-debut package">
+              <button type="button" class="rates-tier-btn active" data-budget="1500"
+                aria-pressed="true">&#8369;1,500</button>
+              <button type="button" class="rates-tier-btn" data-budget="2000" aria-pressed="false">&#8369;2,000</button>
+              <button type="button" class="rates-tier-btn" data-budget="2500" aria-pressed="false">&#8369;2,500</button>
+              <button type="button" class="rates-tier-btn" data-budget="3000" aria-pressed="false">&#8369;3,000</button>
+            </div>
+
+            <div class="rates-input-wrap">
+              <label for="budgetInput" class="rates-label">Or Type Budget</label>
+              <div class="rates-amount-wrap">
+                <span class="rates-currency" aria-hidden="true">&#8369;</span>
+                <input type="number" id="budgetInput" class="rates-number-input" value="1500" min="0" step="100"
+                  inputmode="numeric" aria-describedby="ratesStatus" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rates-summary" id="ratesSummary">
+            <p class="rates-selected-price" id="selectedPrice">&#8369;1,500</p>
+            <p class="rates-selected-name" id="selectedName">Essential Session</p>
+            <p class="rates-status" id="ratesStatus" aria-live="polite"></p>
+
+            <div class="rates-results">
+              <div class="rates-stat">
+                <span class="rates-stat-label">Coverage</span>
+                <span class="rates-stat-value" id="ratesHours">1.5 hours</span>
+              </div>
+              <div class="rates-stat">
+                <span class="rates-stat-label">Edited Photos</span>
+                <span class="rates-stat-value accent" id="ratesPhotos">40</span>
+              </div>
+              <div class="rates-stat">
+                <span class="rates-stat-label">Delivery</span>
+                <span class="rates-stat-value" id="ratesDelivery">2&ndash;3 days</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rates-footer">
+            <p class="rates-note">Estimate only. Rates may vary depending on location and coverage.</p>
+            <button type="button" class="btn-outline" id="bookThisBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 2L11 13" />
+                <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+              <span>Book This</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Terms Section -->
+      <section class="terms-section" id="terms" aria-labelledby="termsHeading">
+        <div class="terms-inner">
+          <div class="terms-header">
+            <p class="terms-eyebrow">Good to Know</p>
+            <h2 class="terms-title" id="termsHeading">Booking <span class="accent">Terms</span></h2>
+            <div class="terms-rule" aria-hidden="true"></div>
+          </div>
+
+          <div class="terms-list">
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">01</span><span>Reservation</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">A 50% down payment confirms your date. The balance is due on the shoot day.</p>
+            </details>
+
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">02</span><span>Payment</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">Cash or GCash.</p>
+            </details>
+
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">03</span><span>Rescheduling</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">Free once, with at least 3 days&apos; notice, subject to available dates.</p>
+            </details>
+
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">04</span><span>Cancellation</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">The down payment is refunded if you cancel at least 7 days before the shoot. Later
+                cancellations forfeit it.</p>
+            </details>
+
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">05</span><span>If I cancel</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">You get a full refund or a new date, your choice.</p>
+            </details>
+
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">06</span><span>Bad weather</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">We move the shoot to another date at no extra charge.</p>
+            </details>
+
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">07</span><span>Delivery</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">Edited photos are sent through Google Drive within 2&ndash;3 days.</p>
+            </details>
+
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">08</span><span>Other costs</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">Transportation and location fees are not included.</p>
+            </details>
+
+            <details class="terms-item">
+              <summary class="terms-trigger">
+                <span class="terms-trigger-left"><span class="terms-num">09</span><span>Photo use</span></span>
+                <span class="terms-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="terms-body">I will ask your permission (or a parent&apos;s, if you&apos;re under 18) before
+                posting your photos.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="about-section" id="about" aria-labelledby="aboutHeading">
+        <div class="about-inner">
+          <h2 class="about-title" id="aboutHeading">About <span class="accent">Me</span></h2>
+          <div class="about-rule" aria-hidden="true"></div>
+          <p class="about-text">
+            I&apos;m Alex Real, a Davao-based BSIT student and part-time freelance photographer.
+            I have photojournalism experience from the University of Mindanao, and for almost 4 years
+            I&apos;ve been doing pre-debut and wedding shoots.
+          </p>
+
+          <div class="achievements-block" aria-labelledby="achievementsHeading">
+            <h3 class="achievements-heading" id="achievementsHeading">Achievements</h3>
+            <div class="achievements-grid">
+              <button type="button" class="achievement-card achievement-card--feature"
+                data-achievement-caption="Champion, UM Interbranch Expression Skills"
+                aria-label="Open Champion, UM Interbranch Expression Skills award ceremony photo">
+                <img class="achievement-img--group" src="achievements/Interbranch_Expression_Skills_Award_Ceremony.png"
+                  alt="Champion, UM Interbranch Expression Skills" loading="lazy" decoding="async" />
+                <span class="achievement-overlay">
+                  <span class="achievement-badge">Champion</span>
+                  <span class="achievement-event">UM Interbranch Expression Skills</span>
+                </span>
+              </button>
+
+              <button type="button" class="achievement-card achievement-card--award"
+                data-achievement-caption="Champion, UM Interbranch Expression Skills"
+                aria-label="Open University of Mindanao award celebration photo">
+                <img class="achievement-img--award" src="achievements/University_of_Mindanao_Award_Celebration.png"
+                  alt="Champion, UM Interbranch Expression Skills" loading="lazy" decoding="async" />
+                <span class="achievement-overlay">
+                  <span class="achievement-badge">Champion</span>
+                  <span class="achievement-event">UM Interbranch Expression Skills</span>
+                </span>
+              </button>
+
+              <button type="button" class="achievement-card"
+                data-achievement-caption="3rd Place, Hulagway sa Davao, Kadayawan 2025"
+                aria-label="Open 3rd Place, Hulagway sa Davao, Kadayawan 2025 photo">
+                <img class="achievement-img--festival" src="achievements/Beaded_Festival_Portrait.png"
+                  alt="3rd Place, Hulagway sa Davao, Kadayawan 2025" loading="lazy" decoding="async" />
+                <span class="achievement-overlay">
+                  <span class="achievement-badge">3rd Place</span>
+                  <span class="achievement-event">Hulagway sa Davao, Kadayawan 2025</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="achievements-lightbox" id="achievementsLightbox" role="dialog" aria-modal="true"
+          aria-label="Achievement photo preview">
+          <button type="button" class="achievements-lb-btn achievements-lb-close" id="achLbClose"
+            aria-label="Close achievement preview">&times;</button>
+          <button type="button" class="achievements-lb-btn achievements-lb-prev" id="achLbPrev"
+            aria-label="Previous achievement">&#8249;</button>
+          <img id="achLbImg" src="" alt="" />
+          <p class="achievements-lightbox-caption" id="achLbCaption"></p>
+          <button type="button" class="achievements-lb-btn achievements-lb-next" id="achLbNext"
+            aria-label="Next achievement">&#8250;</button>
+        </div>
+      </section>
+
+      <!-- Client Feedback Section (luxury editorial showcase) -->
+      <section class="feedback-section" id="feedback" tabindex="-1" aria-labelledby="feedbackHeading">
         <div class="feedback-inner">
           <div class="feedback-header">
             <p class="feedback-eyebrow">Client Feedback</p>
@@ -1657,46 +2676,49 @@
             <div class="feedback-rule" aria-hidden="true"></div>
           </div>
 
-          <div class="feedback-grid" id="feedbackGrid">
-            <button type="button" class="feedback-card" data-feedback-index="0"
-              aria-label="Open client feedback 1 larger">
-              <img src="f1.png" alt="Client feedback message thanking Alex for the shoot" loading="lazy"
-                decoding="async" />
-              <span class="feedback-caption">
-                <span>Note 01</span>
-                <span class="feedback-caption-hint">Tap to view</span>
-              </span>
-            </button>
+          <div class="kw-stage" id="kwStage" aria-live="polite">
+            <div class="kw-quote-col">
+              <span class="kw-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="kw-quote" id="kwQuote">
+                &ldquo;Salamat kaau nak, nadugay jud ka uli. God bless always.&rdquo;
+              </blockquote>
+              <div class="kw-quote-rule" aria-hidden="true"></div>
+              <p class="kw-quote-note" id="kwNote">Client Note 01</p>
+            </div>
 
-            <button type="button" class="feedback-card" data-feedback-index="1"
-              aria-label="Open client feedback 2 larger">
-              <img src="f2.png" alt="Client feedback message saying super satisfied with the output" loading="lazy"
+            <button type="button" class="kw-shot-btn" id="kwShotBtn"
+              aria-label="Open client feedback screenshot larger">
+              <img id="kwShotImg" src="f1.png" alt="Client feedback message thanking Alex for the shoot"
                 decoding="async" />
-              <span class="feedback-caption">
-                <span>Note 02</span>
-                <span class="feedback-caption-hint">Tap to view</span>
-              </span>
+              <span class="kw-shot-hint">Click to enlarge</span>
             </button>
+          </div>
 
-            <button type="button" class="feedback-card" data-feedback-index="2"
-              aria-label="Open client feedback 3 larger">
-              <img src="f3.png" alt="Client feedback message thanking Alex after receiving Google Drive link"
-                loading="lazy" decoding="async" />
-              <span class="feedback-caption">
-                <span>Note 03</span>
-                <span class="feedback-caption-hint">Tap to view</span>
-              </span>
-            </button>
+          <div class="kw-controls">
+            <div class="kw-thumbs" role="tablist" aria-label="Select client feedback">
+              <button type="button" class="kw-thumb is-active" role="tab" aria-selected="true" data-kw-index="0"
+                aria-label="View feedback 1">
+                <img src="f1.png" alt="" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="kw-thumb" role="tab" aria-selected="false" data-kw-index="1"
+                aria-label="View feedback 2">
+                <img src="f2.png" alt="" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="kw-thumb" role="tab" aria-selected="false" data-kw-index="2"
+                aria-label="View feedback 3">
+                <img src="f3.png" alt="" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="kw-thumb" role="tab" aria-selected="false" data-kw-index="3"
+                aria-label="View feedback 4">
+                <img src="f4.png" alt="" loading="lazy" decoding="async" />
+              </button>
+            </div>
 
-            <button type="button" class="feedback-card" data-feedback-index="3"
-              aria-label="Open client feedback 4 larger">
-              <img src="f4.png" alt="Client feedback message thanking Alex after receiving raw photos" loading="lazy"
-                decoding="async" />
-              <span class="feedback-caption">
-                <span>Note 04</span>
-                <span class="feedback-caption-hint">Tap to view</span>
-              </span>
-            </button>
+            <div class="kw-nav-wrap">
+              <button type="button" class="kw-arrow" id="kwPrev" aria-label="Previous review">&#8249;</button>
+              <div class="kw-counter" id="kwCounter">01 <span>/ 04</span></div>
+              <button type="button" class="kw-arrow" id="kwNext" aria-label="Next review">&#8250;</button>
+            </div>
           </div>
         </div>
 
@@ -1777,57 +2799,32 @@
 
   <!-- Floating Vertical Social Rail (desktop) -->
   <aside class="social-rail" aria-label="Follow on social media">
-    <span class="social-rail-pulse" aria-hidden="true"></span>
-    <span class="social-rail-label" aria-hidden="true">Connect</span>
+    <span class="social-rail-label" aria-hidden="true">Message Me</span>
     <span class="social-rail-line" aria-hidden="true"></span>
     <a href="https://www.facebook.com/profile.php?id=61588925510455" target="_blank" rel="noopener noreferrer"
-      class="social-orb" aria-label="Facebook Page — Alex Real">
-      <svg class="social-orb-ring" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1"
-        aria-hidden="true">
-        <path d="M7.5 13A14 14 0 0 1 28 8.5" stroke-linecap="round" />
-        <path d="M32.5 27A14 14 0 0 1 12 31.5" stroke-linecap="round" />
-        <circle cx="32.6" cy="14" r="1.2" fill="currentColor" stroke="none" />
-        <circle cx="7.4" cy="26" r="1.2" fill="currentColor" stroke="none" />
-      </svg>
-      <svg class="social-orb-icon" viewBox="0 0 24 24" aria-hidden="true"
-        style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path
-          d="M13 20v-6.5h2.2l.3-2.5H13V9.6c0-.7.2-1.2 1.2-1.2h1.3V6.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3V11H8.4v2.5h2V20"
-          style="fill: currentColor; stroke: none;" />
-      </svg>
-      <span class="social-orb-tag" aria-hidden="true">FB Page &middot; Alex Real</span>
-    </a>
-    <a href="https://www.facebook.com/real.dawal.alex" target="_blank" rel="noopener noreferrer" class="social-orb"
-      aria-label="Facebook — @real.dawal.alex">
-      <svg class="social-orb-ring" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1"
-        aria-hidden="true">
-        <path d="M7.5 13A14 14 0 0 1 28 8.5" stroke-linecap="round" />
-        <path d="M32.5 27A14 14 0 0 1 12 31.5" stroke-linecap="round" />
-        <circle cx="32.6" cy="14" r="1.2" fill="currentColor" stroke="none" />
-        <circle cx="7.4" cy="26" r="1.2" fill="currentColor" stroke="none" />
-      </svg>
+      class="social-orb" aria-label="A&amp;A Studio Facebook Page">
       <svg class="social-orb-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path
-          d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z" />
+          d="M4 8h3l1.6-2.5h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8z" />
+        <circle cx="12" cy="13.5" r="3.5" />
       </svg>
-      <span class="social-orb-tag" aria-hidden="true">Facebook &middot; @real.dawal.alex</span>
+      <span class="social-orb-tag" aria-hidden="true">A&amp;A Studio</span>
     </a>
-    <a href="mailto:alexreal383@gmail.com" class="social-orb" aria-label="Gmail — alexreal383@gmail.com">
-      <svg class="social-orb-ring" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1"
-        aria-hidden="true">
-        <path d="M7.5 13A14 14 0 0 1 28 8.5" stroke-linecap="round" />
-        <path d="M32.5 27A14 14 0 0 1 12 31.5" stroke-linecap="round" />
-        <circle cx="32.6" cy="14" r="1.2" fill="currentColor" stroke="none" />
-        <circle cx="7.4" cy="26" r="1.2" fill="currentColor" stroke="none" />
+    <a href="https://www.facebook.com/real.dawal.alex" target="_blank" rel="noopener noreferrer" class="social-orb"
+      aria-label="Alex Real Facebook">
+      <svg class="social-orb-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 3h-2.5A4 4 0 0 0 8.5 7v3H6v4h2.5v7h4v-7h3l.5-4h-3.5V7.3c0-.7.3-1.3 1.2-1.3H15V3z" />
       </svg>
-      <svg class="social-orb-icon" viewBox="0 0 24 24" aria-hidden="true"
-        style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;">
+      <span class="social-orb-tag" aria-hidden="true">Alex Real</span>
+    </a>
+    <a href="mailto:alexreal383@gmail.com" class="social-orb" aria-label="Email Alex Real">
+      <svg class="social-orb-icon" viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3" y="5" width="18" height="14" rx="1.5" />
         <path d="M3.5 6.5l8.5 6.5 8.5-6.5" />
       </svg>
-      <span class="social-orb-tag" aria-hidden="true">Gmail &middot; alexreal383@gmail.com</span>
+      <span class="social-orb-tag" aria-hidden="true">Email</span>
     </a>
+    <span class="social-rail-line" aria-hidden="true"></span>
   </aside>
 
   <!-- Minimal Lightbox -->
@@ -1845,7 +2842,7 @@
     <div class="modal-panel">
       <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
       <h2 class="modal-title">Get in Touch</h2>
-      <p class="modal-sub">Available for pre-debut, wedding, and portrait shoots in Davao &amp; worldwide.</p>
+      <p class="modal-sub">Available for pre-debut, wedding, and portrait shoots in Davao.</p>
       <form class="modal-form" id="contactForm">
         <input type="text" name="name" placeholder="Your Name" required />
         <input type="email" name="email" placeholder="Your Email" required />
@@ -2162,22 +3159,7 @@
             { src: "./portfolio/pre-debut/garden-03.jpg", ar: "ar-landscape", alt: "Helouise — Smiling overhead garden portrait in sage gown" }
           ]
         },
-        {
-          id: "barb-and-karen",
-          number: "04",
-          category: "wedding",
-          title: "Barb & Karen",
-          theme: "Sunrise Bridge",
-          subtitle: "Wedding",
-          layout: "editorial-2-3",
-          items: [
-            { src: "./portfolio/wedding/bridge-03.jpg", ar: "ar-landscape", alt: "Barb & Karen — Touching foreheads at golden sunrise on bridge" },
-            { src: "./portfolio/wedding/bridge-04.jpg", ar: "ar-landscape", alt: "Barb & Karen — Walking hand-in-hand centered on cable-stayed bridge" },
-            { src: "./portfolio/wedding/bridge-01.jpg", ar: "ar-landscape", alt: "Barb & Karen — Smiling with sunglasses and bouquet" },
-            { src: "./portfolio/wedding/bridge-02.jpg", ar: "ar-landscape", alt: "Barb & Karen — Raising bouquet toward sunrise sky by bridge railing" },
-            { src: "./portfolio/wedding/bridge-05.jpg", ar: "ar-landscape", alt: "Barb & Karen — Walking hand-in-hand along sunrise bridge railing" }
-          ]
-        },
+
         {
           id: "bryan-and-irish",
           number: "05",
@@ -2330,20 +3312,22 @@
       window.addEventListener("scroll", updateHeader, { passive: true });
       updateHeader();
 
+      function closeMobileMenu() {
+        siteHeader.classList.remove("menu-open");
+        mobileToggle.setAttribute("aria-expanded", "false");
+      }
+
       mobileToggle.addEventListener("click", () => {
         const open = siteHeader.classList.toggle("menu-open");
         mobileToggle.setAttribute("aria-expanded", String(open));
       });
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => renderGallery(btn.dataset.filter));
+      document.querySelectorAll(".nav-links .nav-link").forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
       });
 
-      document.querySelectorAll("[data-filter-link]").forEach((link) => {
-        link.addEventListener("click", () => {
-          renderGallery(link.dataset.filterLink);
-          siteHeader.classList.remove("menu-open");
-        });
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => renderGallery(btn.dataset.filter));
       });
 
       function openLightbox(idx) {
@@ -2370,7 +3354,7 @@
       function openModal() {
         modalStatus.textContent = "";
         contactModal.classList.add("open");
-        siteHeader.classList.remove("menu-open");
+        closeMobileMenu();
       }
 
       function closeModal() {
@@ -2415,10 +3399,43 @@
     })();
 
     /* =====================================================================
-       3. CLIENT FEEDBACK (KIND WORDS) — SCROLL REVEAL & LIGHTBOX
+       3. CLIENT FEEDBACK (KIND WORDS) — EDITORIAL SLIDER & LIGHTBOX
        ===================================================================== */
     (() => {
-      const cards = Array.from(document.querySelectorAll(".feedback-card"));
+      const REVIEWS = [
+        {
+          src: "f1.png",
+          quote: "Salamat kaau nak, nadugay jud ka uli. God bless always.",
+          alt: "Client feedback message thanking Alex for the shoot"
+        },
+        {
+          src: "f2.png",
+          quote: "Super satisfied sa output sir, thank you!",
+          alt: "Client feedback message saying super satisfied with the output"
+        },
+        {
+          src: "f3.png",
+          quote: "thank youuuuu lexxxx",
+          alt: "Client feedback message thanking Alex after receiving Google Drive link"
+        },
+        {
+          src: "f4.png",
+          quote: "Thankyouu kaayo real",
+          alt: "Client feedback message thanking Alex after receiving raw photos"
+        }
+      ];
+
+      const section = document.getElementById("feedback");
+      const stage = document.getElementById("kwStage");
+      const quoteEl = document.getElementById("kwQuote");
+      const noteEl = document.getElementById("kwNote");
+      const shotBtn = document.getElementById("kwShotBtn");
+      const shotImg = document.getElementById("kwShotImg");
+      const counterEl = document.getElementById("kwCounter");
+      const prevBtn = document.getElementById("kwPrev");
+      const nextBtn = document.getElementById("kwNext");
+      const thumbs = Array.from(document.querySelectorAll(".kw-thumb"));
+
       const lb = document.getElementById("feedbackLightbox");
       const lbImg = document.getElementById("feedbackLbImg");
       const lbCaption = document.getElementById("feedbackLbCaption");
@@ -2426,9 +3443,139 @@
       const lbPrev = document.getElementById("feedbackLbPrev");
       const lbNext = document.getElementById("feedbackLbNext");
 
+      if (!section || !stage || !lb) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let currentIdx = 0;
+      let swapTimer = null;
+
+      function applyReview(idx) {
+        const item = REVIEWS[idx];
+        const num = String(idx + 1).padStart(2, "0");
+        const total = String(REVIEWS.length).padStart(2, "0");
+
+        quoteEl.textContent = `\u201C${item.quote}\u201D`;
+        noteEl.textContent = `Client Note ${num}`;
+        shotImg.src = item.src;
+        shotImg.alt = item.alt;
+        counterEl.innerHTML = `${num} <span>/ ${total}</span>`;
+
+        thumbs.forEach((t, i) => {
+          const active = i === idx;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      function goTo(targetIdx, dir = 1) {
+        const nextIdx = (targetIdx + REVIEWS.length) % REVIEWS.length;
+        if (nextIdx === currentIdx) return;
+
+        currentIdx = nextIdx;
+        if (swapTimer) clearTimeout(swapTimer);
+
+        if (reducedMotion) {
+          applyReview(currentIdx);
+          return;
+        }
+
+        stage.style.setProperty("--slide-x", dir >= 0 ? "-18px" : "18px");
+        stage.classList.add("is-changing");
+
+        swapTimer = setTimeout(() => {
+          applyReview(currentIdx);
+          stage.style.setProperty("--slide-x", dir >= 0 ? "18px" : "-18px");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              stage.classList.remove("is-changing");
+            });
+          });
+        }, 280);
+      }
+
+      prevBtn.addEventListener("click", () => goTo(currentIdx - 1, -1));
+      nextBtn.addEventListener("click", () => goTo(currentIdx + 1, 1));
+      thumbs.forEach((thumb, i) => {
+        thumb.addEventListener("click", () => goTo(i, i > currentIdx ? 1 : -1));
+      });
+
+      // Touch swipe support on the showcase stage
+      let touchStartX = 0;
+      let touchEndX = 0;
+      stage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        touchEndX = e.changedTouches[0].clientX;
+        const delta = touchEndX - touchStartX;
+        if (Math.abs(delta) > 45) {
+          if (delta < 0) goTo(currentIdx + 1, 1);
+          else goTo(currentIdx - 1, -1);
+        }
+      }, { passive: true });
+
+      // Lightbox click-to-enlarge
+      function openFeedback(idx) {
+        currentIdx = (idx + REVIEWS.length) % REVIEWS.length;
+        applyReview(currentIdx);
+        const item = REVIEWS[currentIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCaption.textContent = `Kind Words — ${currentIdx + 1} / ${REVIEWS.length}`;
+        lb.classList.add("open");
+      }
+
+      function closeFeedback() {
+        lb.classList.remove("open");
+      }
+
+      shotBtn.addEventListener("click", () => openFeedback(currentIdx));
+      lbClose.addEventListener("click", closeFeedback);
+      lbPrev.addEventListener("click", () => openFeedback(currentIdx - 1));
+      lbNext.addEventListener("click", () => openFeedback(currentIdx + 1));
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) closeFeedback();
+      });
+
+      // Keyboard navigation (scoped so it never clashes with other open lightboxes/modals)
+      document.addEventListener("keydown", (e) => {
+        if (lb.classList.contains("open")) {
+          if (e.key === "Escape") closeFeedback();
+          if (e.key === "ArrowLeft") openFeedback(currentIdx - 1);
+          if (e.key === "ArrowRight") openFeedback(currentIdx + 1);
+          return;
+        }
+
+        const otherOverlayOpen =
+          document.getElementById("lightbox")?.classList.contains("open") ||
+          document.getElementById("achievementsLightbox")?.classList.contains("open") ||
+          document.getElementById("contactModal")?.classList.contains("open");
+        if (otherOverlayOpen) return;
+
+        const rect = section.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight * 0.7 && rect.bottom > window.innerHeight * 0.3;
+        if (inView || section.contains(document.activeElement)) {
+          if (e.key === "ArrowLeft") goTo(currentIdx - 1, -1);
+          if (e.key === "ArrowRight") goTo(currentIdx + 1, 1);
+        }
+      });
+    })();
+
+    /* =====================================================================
+       4. ACHIEVEMENTS GALLERY — INDEPENDENT LIGHTBOX
+       ===================================================================== */
+    (() => {
+      const cards = Array.from(document.querySelectorAll(".achievement-card"));
+      const lb = document.getElementById("achievementsLightbox");
+      const lbImg = document.getElementById("achLbImg");
+      const lbCaption = document.getElementById("achLbCaption");
+      const lbClose = document.getElementById("achLbClose");
+      const lbPrev = document.getElementById("achLbPrev");
+      const lbNext = document.getElementById("achLbNext");
+
       if (!cards.length || !lb) return;
 
-      if ("IntersectionObserver" in window) {
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -2438,7 +3585,7 @@
               }
             });
           },
-          { threshold: 0.14, rootMargin: "0px 0px -24px 0px" }
+          { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
         );
         cards.forEach((card) => io.observe(card));
       } else {
@@ -2447,36 +3594,186 @@
 
       let currentIdx = 0;
 
-      function openFeedback(idx) {
+      function openAchievement(idx) {
         currentIdx = (idx + cards.length) % cards.length;
-        const img = cards[currentIdx].querySelector("img");
+        const card = cards[currentIdx];
+        const img = card.querySelector("img");
+        const caption = card.dataset.achievementCaption || img.alt || "";
         lbImg.src = img.getAttribute("src");
         lbImg.alt = img.alt;
-        lbCaption.textContent = `Kind Words — ${currentIdx + 1} / ${cards.length}`;
+        lbCaption.textContent = `${caption} — ${currentIdx + 1} / ${cards.length}`;
         lb.classList.add("open");
       }
 
-      function closeFeedback() {
+      function closeAchievement() {
         lb.classList.remove("open");
       }
 
       cards.forEach((card, i) => {
-        card.addEventListener("click", () => openFeedback(i));
+        card.addEventListener("click", () => openAchievement(i));
       });
 
-      lbClose.addEventListener("click", closeFeedback);
-      lbPrev.addEventListener("click", () => openFeedback(currentIdx - 1));
-      lbNext.addEventListener("click", () => openFeedback(currentIdx + 1));
+      lbClose.addEventListener("click", closeAchievement);
+      lbPrev.addEventListener("click", () => openAchievement(currentIdx - 1));
+      lbNext.addEventListener("click", () => openAchievement(currentIdx + 1));
       lb.addEventListener("click", (e) => {
-        if (e.target === lb) closeFeedback();
+        if (e.target === lb) closeAchievement();
       });
 
       document.addEventListener("keydown", (e) => {
         if (!lb.classList.contains("open")) return;
-        if (e.key === "Escape") closeFeedback();
-        if (e.key === "ArrowLeft") openFeedback(currentIdx - 1);
-        if (e.key === "ArrowRight") openFeedback(currentIdx + 1);
+        if (e.key === "Escape") closeAchievement();
+        if (e.key === "ArrowLeft") openAchievement(currentIdx - 1);
+        if (e.key === "ArrowRight") openAchievement(currentIdx + 1);
       });
+    })();
+
+    /* =====================================================================
+       5. BUILD YOUR SHOOT — SIMPLE EDITORIAL PACKAGE SELECTOR
+       ===================================================================== */
+    (() => {
+      const TIERS = [
+        { budget: 1500, hours: "1.5 hours", photosShort: "40", photos: "40 edited photos", name: "Essential Session" },
+        { budget: 2000, hours: "2 hours", photosShort: "60", photos: "60 edited photos", name: "Classic Session" },
+        { budget: 2500, hours: "2.5 hours", photosShort: "80", photos: "80 edited photos", name: "Signature Session" },
+        { budget: 3000, hours: "3 hours", photosShort: "100", photos: "100 edited photos", name: "Editorial Session" }
+      ];
+
+      const tierBtns = Array.from(document.querySelectorAll(".rates-tier-btn"));
+      const budgetInput = document.getElementById("budgetInput");
+      const summaryEl = document.getElementById("ratesSummary");
+      const priceEl = document.getElementById("selectedPrice");
+      const nameEl = document.getElementById("selectedName");
+      const statusEl = document.getElementById("ratesStatus");
+      const hoursEl = document.getElementById("ratesHours");
+      const photosEl = document.getElementById("ratesPhotos");
+      const deliveryEl = document.getElementById("ratesDelivery");
+      const bookBtn = document.getElementById("bookThisBtn");
+      const contactModal = document.getElementById("contactModal");
+      const contactForm = document.getElementById("contactForm");
+      const modalStatus = document.getElementById("modalStatus");
+      const siteHeader = document.getElementById("siteHeader");
+      const mobileToggle = document.getElementById("mobileToggle");
+
+      if (!budgetInput || !summaryEl || !bookBtn) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const fmt = (n) => `\u20B1${Number(n).toLocaleString("en-PH")}`;
+
+      let activeBudget = 1500;
+      let activeTier = TIERS[0];
+      let mode = "tier";
+      let fadeTimer = null;
+
+      function applyState(rawVal, source) {
+        const parsed = Number(rawVal);
+        const invalidInput = rawVal === "" || Number.isNaN(parsed) || parsed < 1500;
+
+        if (invalidInput) {
+          mode = "low";
+          activeTier = null;
+          priceEl.textContent = rawVal === "" ? "\u2014" : fmt(parsed);
+          nameEl.textContent = "Below Minimum";
+          statusEl.textContent = source === "input" ? "Minimum budget is \u20B11,500" : "";
+          statusEl.classList.toggle("is-warning", source === "input");
+          hoursEl.textContent = "\u2014";
+          photosEl.textContent = "\u2014";
+          deliveryEl.textContent = "2\u20133 days";
+          tierBtns.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          bookBtn.disabled = true;
+          return;
+        }
+
+        bookBtn.disabled = false;
+        activeBudget = parsed;
+        if (source !== "input") budgetInput.value = String(parsed);
+
+        if (parsed > 3000) {
+          mode = "custom";
+          activeTier = null;
+          priceEl.textContent = fmt(parsed);
+          nameEl.textContent = "Custom Package";
+          statusEl.textContent = "Message me for a custom package";
+          statusEl.classList.remove("is-warning");
+          hoursEl.textContent = "Custom";
+          photosEl.textContent = "Custom";
+          deliveryEl.textContent = "2\u20133 days";
+          tierBtns.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          return;
+        }
+
+        let matched = TIERS[0];
+        for (const t of TIERS) {
+          if (parsed >= t.budget) matched = t;
+        }
+        activeTier = matched;
+
+        priceEl.textContent = fmt(matched.budget);
+        nameEl.textContent = matched.name;
+        hoursEl.textContent = matched.hours;
+        photosEl.textContent = matched.photosShort;
+        deliveryEl.textContent = "2\u20133 days";
+        statusEl.classList.remove("is-warning");
+
+        tierBtns.forEach((b) => {
+          const isMatch = Number(b.dataset.budget) === matched.budget;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-pressed", String(isMatch));
+        });
+
+        if (parsed === matched.budget) {
+          mode = "tier";
+          statusEl.textContent = "";
+        } else {
+          mode = "between";
+          statusEl.textContent = `${fmt(parsed)} is between steps \u2014 applying the ${fmt(matched.budget)} package`;
+        }
+      }
+
+      function updateCalc(rawVal, source = "input") {
+        if (source === "init" || reducedMotion) {
+          applyState(rawVal, source);
+          return;
+        }
+
+        if (fadeTimer) clearTimeout(fadeTimer);
+        summaryEl.classList.add("is-fading");
+        fadeTimer = setTimeout(() => {
+          applyState(rawVal, source);
+          summaryEl.classList.remove("is-fading");
+        }, 140);
+      }
+
+      tierBtns.forEach((btn) => {
+        btn.addEventListener("click", () => updateCalc(Number(btn.dataset.budget), "button"));
+      });
+
+      budgetInput.addEventListener("input", () => updateCalc(budgetInput.value, "input"));
+
+      bookBtn.addEventListener("click", () => {
+        if (bookBtn.disabled) return;
+        const messageField = contactForm?.querySelector('textarea[name="message"]');
+        if (messageField) {
+          if (mode === "custom") {
+            messageField.value = `Hi Alex! I'd like to inquire about a custom pre-debut shoot package with a budget of ${fmt(activeBudget)}.`;
+          } else if (activeTier) {
+            messageField.value = `Hi Alex! I'd like to book a pre-debut shoot:\n- Budget: ${fmt(activeTier.budget)}\n- Coverage: ${activeTier.hours}\n- Edited Photos: ${activeTier.photos}\n- Delivery: 2\u20133 days`;
+          }
+        }
+        if (modalStatus) modalStatus.textContent = "";
+        if (contactModal) contactModal.classList.add("open");
+        if (siteHeader) siteHeader.classList.remove("menu-open");
+        if (mobileToggle) mobileToggle.setAttribute("aria-expanded", "false");
+        messageField?.focus();
+      });
+
+      updateCalc(1500, "init");
     })();
   </script>
 </body>
